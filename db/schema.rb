@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_11_06_024333) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_18_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -421,6 +421,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_06_024333) do
     t.uuid "user_id"
     t.decimal "lat"
     t.decimal "lon"
+    t.string "department"
     t.index ["branch_id"], name: "index_centers_on_branch_id"
   end
 
@@ -1116,6 +1117,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_06_024333) do
     t.uuid "loan_product_category_id"
     t.boolean "is_active"
     t.decimal "non_teaching_monthly_interest_rate"
+    t.decimal "teaching_annual_interest_rate", precision: 8, scale: 6, default: "0.02"
+    t.decimal "non_teaching_annual_interest_rate", precision: 8, scale: 6, default: "0.02"
     t.index ["loan_product_category_id"], name: "index_loan_products_on_loan_product_category_id"
     t.index ["priority"], name: "manual_idx_6"
   end
@@ -1381,6 +1384,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_06_024333) do
     t.uuid "coordinator_id"
     t.string "email"
     t.uuid "external_ref"
+    t.string "department"
     t.index ["branch_id"], name: "index_members_on_branch_id"
     t.index ["center_id"], name: "index_members_on_center_id"
     t.index ["member_id"], name: "index_members_on_member_id"
