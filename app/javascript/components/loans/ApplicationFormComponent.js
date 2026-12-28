@@ -1219,25 +1219,41 @@ handlePaidLoans = (paidLoans) => {
           6
         </option>
       );
-
+      termItems.push(
+        <option value={8} key={"semi-monthly-" + 8}>
+          8
+        </option>
+      );
+      termItems.push(
+        <option value={10} key={"semi-monthly-" + 10}>
+          10
+        </option>
+      );
       termItems.push(
         <option value={12} key={"semi-monthly-" + 12}>
           12
         </option>
       );
-
+      termItems.push(
+        <option value={14} key={"semi-monthly-" + 14}>
+          14
+        </option>
+      );
+      termItems.push(
+        <option value={16} key={"semi-monthly-" + 16}>
+          16
+        </option>
+      );
       termItems.push(
         <option value={18} key={"semi-monthly-" + 18}>
           18
         </option>
       );
-      
       termItems.push(
         <option value={20} key={"semi-monthly-" + 20}>
           20
         </option>
       );
-
       termItems.push(
         <option value={24} key={"semi-monthly-" + 24}>
           24
@@ -1254,6 +1270,21 @@ handlePaidLoans = (paidLoans) => {
         </option>
       );
       termItems.push(
+        <option value={48} key={"semi-monthly-" + 48}>
+          48
+        </option>
+      );
+      termItems.push(
+        <option value={50} key={"semi-monthly-" + 50}>
+          50
+        </option>
+      );
+      termItems.push(
+        <option value={60} key={"semi-monthly-" + 60}>
+          60
+        </option>
+      );
+      termItems.push(
         <option value={72} key={"semi-monthly-" + 72}>
           72
         </option>
@@ -1264,18 +1295,8 @@ handlePaidLoans = (paidLoans) => {
         </option>
       );
       termItems.push(
-        <option value={48} key={"semi-monthly-" + 48}>
-          48
-        </option>
-      );
-      termItems.push(
         <option value={96} key={"semi-monthly-" + 96}>
           96
-        </option>
-      );
-      termItems.push(
-        <option value={50} key={"semi-monthly-" + 50}>
-          50
         </option>
       );
     }
