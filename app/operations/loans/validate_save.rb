@@ -70,28 +70,28 @@ module Loans
       end
 
       # Voucher particular
-      if @loan_data[:data][:voucher][:bank_check_number].blank?
-        @errors[:messages] << {
-          key: "voucher.bank_check_number",
-          message: "Voucher Bank Check Number required"
-        }
-      elsif @loan_data[:data][:voucher][:check_number].blank?
-        @errors[:messages] << {
-          key: "voucher.check_number",
-          message: "Voucher Check Voucher Number required"
-        }
-      elsif @loan_data[:data][:voucher][:date_requested].blank?
-        @errors[:messages] << {
-          key: "voucher.date_requested",
-          message: "Voucher Date Requested required"
-        }
-      elsif @loan_data[:data][:voucher][:date_of_check].blank?
-        @errors[:messages] << {
-          key: "voucher.date_of_check",
-          message: "Voucher Date of Check required"
-        }
-      end
-      
+      # if @loan_data[:data][:voucher][:bank_check_number].blank?
+      #   @errors[:messages] << {
+      #     key: "voucher.bank_check_number",
+      #     message: "Voucher Bank Check Number required"
+      #   }
+      # elsif @loan_data[:data][:voucher][:check_number].blank?
+      #   @errors[:messages] << {
+      #     key: "voucher.check_number",
+      #     message: "Voucher Check Voucher Number required"
+      #   }
+      # elsif @loan_data[:data][:voucher][:date_requested].blank?
+      #   @errors[:messages] << {
+      #     key: "voucher.date_requested",
+      #     message: "Voucher Date Requested required"
+      #   }
+      # elsif @loan_data[:data][:voucher][:date_of_check].blank?
+      #   @errors[:messages] << {
+      #     key: "voucher.date_of_check",
+      #     message: "Voucher Date of Check required"
+      #   }
+      # end
+
        active_loans = @loan_data[:paid_loans] || []
       if active_loans.present? && @loan.present?
         grand_total_paid = active_loans.map { |l| l[:total_paid].to_f }.sum
